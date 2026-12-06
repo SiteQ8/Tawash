@@ -10,7 +10,7 @@
 /* Proper nouns that may appear in Arabic text as they are. */
 export const LATIN_NAMES = [
   "DNS", "Google", "Public", "Cloudflare", "MIT", "GitHub", "MISP", "STIX", "CSV",
-  "JSON", "TLS", "HTTPS", "RDAP", "IANA", "KNET", "WhoisDS", "CIRCL", "openSquat", "Node.js"
+  "JSON", "TLS", "HTTPS", "RDAP", "IANA", "WhoisDS", "CIRCL", "openSquat", "Node.js"
 ];
 
 export const STRINGS = {
