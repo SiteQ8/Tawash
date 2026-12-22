@@ -198,10 +198,10 @@ export const STRINGS = {
     "names-brand": { en: "its page names the organisation ({names})", ar: "في صفحته اسم الجهة ({names})" },
     cert: { en: "has a recent TLS certificate ({date})", ar: "له شهادة TLS حديثة (`{date}`)" },
     "dns-error": { en: "the DNS lookup failed", ar: "لم يجب نظام أسماء النطاقات عنه" },
-    parked: { en: "parked with a parking service", ar: "محجوز بلا موقع لدى خدمة إيقاف نطاقات" },
+    parked: { en: "parked with a parking service", ar: "محجوز بلا موقع لدى خدمة تعرض النطاقات للبيع" },
     lame: { en: "its name servers do not answer", ar: "خوادم أسمائه لا تجيب" },
-    new: { en: "registered in the last 30 days ({date})", ar: "تاريخ تسجيله خلال الأيام الثلاثين الأخيرة (`{date}`)" },
-    recent: { en: "registered in the last year ({date})", ar: "تاريخ تسجيله خلال السنة الأخيرة (`{date}`)" },
+    new: { en: "registered in the last 30 days ({date})", ar: "مسجل خلال آخر ثلاثين يوما (`{date}`)" },
+    recent: { en: "registered in the last year ({date})", ar: "مسجل خلال السنة الأخيرة (`{date}`)" },
     since: { en: "registered on {date}", ar: "مسجل منذ `{date}`" },
     nrd: { en: "newly registered ({date})", ar: "مسجل حديثا (`{date}`)" },
     ct: { en: "seen in certificate logs ({date})", ar: "ظهر في سجلات شفافية الشهادات (`{date}`)" }
@@ -224,7 +224,7 @@ export const STRINGS = {
     title: { en: "Tawash, lookalike domain finder for Kuwait", ar: "طواش، كاشف النطاقات الشبيهة في الكويت" },
     brand: { en: "Tawash", ar: "طواش" },
     tagline: {
-      en: "Finds the domains made to pass for Kuwait's real ones",
+      en: "Finds the domains made to pass for Kuwait’s real ones",
       ar: "يكشف النطاقات التي تقلد نطاقات الكويت"
     },
     lede: {
@@ -299,7 +299,7 @@ export const STRINGS = {
     statusesTitle: { en: "What the statuses mean", ar: "معنى الحالات" },
     aboutTitle: { en: "Why the name", ar: "سبب التسمية" },
     about: {
-      en: "In Kuwait's pearling days the tawash was the pearl merchant who sailed out to the diving ships and examined every pearl before he paid for it. Tawash examines domains the same way, to tell the imitation from the real one.",
+      en: "In Kuwait’s pearling days the tawash was the pearl merchant who sailed out to the diving ships and examined every pearl before he paid for it. Tawash examines domains the same way, to tell the imitation from the real one.",
       ar: "كان الطواش في زمن الغوص تاجر لؤلؤ يبحر إلى سفن الغوص، ويفحص كل لؤلؤة قبل أن يدفع ثمنها، وهكذا يفحص طواش النطاقات حتى يفرز المقلد من الأصلي."
     },
     privacyTitle: { en: "Privacy", ar: "الخصوصية" },
@@ -315,11 +315,11 @@ export const STRINGS = {
     disclaimerTitle: { en: "Disclaimer", ar: "إخلاء المسؤولية" },
     disclaimer: {
       en: "Tawash is for demonstration and testing: it shows how lookalike domains can be found. Its results come from public DNS and registry data at the moment of the search, may be incomplete or out of date, and are not a judgement about any domain or its owner.",
-      ar: "طواش للعرض والتجربة، ويبين كيف يكون البحث عن النطاقات الشبيهة، ونتائجه من البيانات العامة لنظام أسماء النطاقات وسجلات التسجيل وقت البحث، فقد تكون ناقصة أو قديمة، وهي ليست حكما على نطاق ولا على مالكه."
+      ar: "طواش للعرض والتجربة، ويبين كيف يكون البحث عن النطاقات الشبيهة، ونتائجه من البيانات العامة لنظام أسماء النطاقات وسجلات التسجيل وقت البحث، فقد تكون ناقصة أو قديمة، وهي ليست حكما على نطاق ولا على مالكه،"
     },
     terms: {
       en: "It is provided as is, without any warranty, and its author accepts no liability for its use or for any decision based on it.",
-      ar: "الأداة مقدمة كما هي دون أي ضمان، ولا يتحمل مطورها أي مسؤولية عن استخدامها ولا عن قرار يبنى عليها."
+      ar: "والأداة مقدمة كما هي دون أي ضمان، ولا يتحمل مطورها أي مسؤولية عن استخدامها ولا عن قرار يبنى عليها."
     },
     licence: { en: "MIT licence", ar: "رخصة MIT" },
     source: { en: "Source on GitHub", ar: "الشيفرة على GitHub" },
@@ -335,7 +335,7 @@ export const STRINGS = {
     tldsUsual: { en: "usual endings", ar: "النهايات المعتادة" },
     tldsEvery: { en: "every ending IANA lists", ar: "كل نهايات IANA" },
     filtersLabel: { en: "Filter the results", ar: "تصفية النتائج" },
-    byTechnique: { en: "Results by technique", ar: "النتائج حسب الأسلوب" },
+    byTechnique: { en: "Results by technique", ar: "النتائج بحسب الأسلوب" },
     otherTechniques: { en: "Other techniques", ar: "أساليب أخرى" },
     more: { en: "Show more", ar: "اعرض المزيد" },
     shownOf: { en: "Showing {shown} of {total}", ar: "المعروض {shown} من {total}" },
@@ -429,7 +429,7 @@ export const STRINGS = {
 export const HELP = {
   intro: {
     en: "Tawash is a threat intelligence tool that searches for the lookalike domains passing for Kuwait's real ones.",
-    ar: "طواش أداة لرصد التهديدات تبحث عن النطاقات الشبيهة التي تقلد نطاقات الكويت."
+    ar: "طواش أداة لرصد التهديدات تبحث عن النطاقات التي تقلد نطاقات الكويت."
   },
   sections: [
     {

@@ -85,6 +85,7 @@ input, textarea { caret-color: var(--accent); }
 
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; }
+p, dd, li { text-wrap: pretty; }
 
 a { color: var(--text); text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
 
@@ -653,6 +654,14 @@ html[dir="rtl"] .records dd { text-align: right; }
   row-gap: 3rem;
   margin-top: var(--band);
   padding-top: var(--band);
+  position: relative;
+}
+/* The rule is as wide as the text, not as the wrapper around it. */
+.reference::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: max(var(--edge), env(safe-area-inset-left, 0px));
   border-top: 1px solid var(--rule);
 }
 .reference h2, .cli h2 { font-size: var(--fs-section); font-weight: 600; line-height: 1.4; }
@@ -663,7 +672,8 @@ html[dir="rtl"] .records dd { text-align: right; }
   gap: 0.75rem 1.5rem;
   margin: 1.25rem 0 0;
 }
-.statuses dt { padding-top: 0.0625rem; }
+.statuses { align-items: baseline; }
+.statuses .status { padding-top: 0; }
 .statuses dd { margin: 0; color: var(--lede); }
 .score-note { margin-top: 1.5rem; color: var(--lede); max-width: 60ch; }
 

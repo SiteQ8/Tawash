@@ -265,10 +265,10 @@ Tawash is for demonstration and testing: it shows how lookalike domains can be f
 
 Tawash is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new way of imitating a domain turns up, it is added to Tawash and tested there first, and its example then moves into the book. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A new way of imitating a domain is added to Tawash and tested there before the book gives it as an example. It adds:
 
-- An exercise in searching certificate transparency logs for names that resemble your organisation's (chapter 7, Cryptography and Trust Infrastructure)
-- The twenty four ways a domain is imitated, each with an example (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- An exercise in searching certificate transparency logs for names that resemble your organisation’s (chapter 7, Cryptography and Trust Infrastructure)
+- Twenty-four ways a domain is imitated, each with an example (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 - A worked example of sorting findings by a score with its reasons, then exporting them to MISP and STIX for review (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 
 The [About page](https://tawash.3li.info/about/en/) shows where each of these lands in the book.
@@ -287,11 +287,11 @@ The [About page](https://tawash.3li.info/about/en/) shows where each of these la
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-حين يظهر أسلوب جديد في تقليد النطاقات يضاف إلى طواش ويختبر فيه أولا، ثم ينتقل مثاله إلى الكتاب.
+لا يذكر الكتاب أسلوبا جديدا في تقليد النطاقات قبل أن يضاف إلى طواش ويختبر فيه.
 
-- الأساليب الأربعة والعشرون في تقليد النطاقات، ولكل أسلوب منها مثال (الفصل 2، التهديدات والمهاجمون)
+- أربعة وعشرون أسلوبا في تقليد النطاقات، ولكل أسلوب منها مثال (الفصل 2، التهديدات والمهاجمون)
 - تمرين على البحث في سجلات شفافية الشهادات عن اسم يشبه اسم جهتك (الفصل 5، التشفير)
-- مثال على فرز النتائج بدرجة ومعها أسبابها، ثم تصديرها إلى MISP وSTIX للمراجعة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+- مثال على فرز النتائج بدرجات معللة، ثم تصديرها إلى MISP وSTIX للمراجعة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
 في [صفحة عن الأداة](https://tawash.3li.info/about/) موضع كل إضافة من فصول الكتاب.
 
