@@ -36,8 +36,12 @@ test("no long dashes anywhere in the repository", () => {
   }
 });
 
+// An option begins with a sign, so in the Arabic README it is written as <code dir="ltr"> to keep its order. Here it reads as any other code.
+const arabic = () =>
+  read("README.ar.md").replace(/<code dir="ltr">(.*?)<\/code>/g, (_, code) => "`" + code.replaceAll("&lt;", "<").replaceAll("&gt;", ">").replaceAll("&#124;", "|") + "`");
+
 test("both READMEs document every command, option and technique", () => {
-  const docs = { en: read("README.md"), ar: read("README.ar.md") };
+  const docs = { en: read("README.md"), ar: arabic() };
   const rows = HELP.sections.filter((s) => s.id !== "examples").flatMap((s) => s.rows.map((r) => r[0].split(" ")[0]));
   for (const [lang, text] of Object.entries(docs)) {
     for (const item of rows) assert.ok(text.includes("`" + item) || text.includes(item + " "), `${lang} README misses ${item}`);
@@ -47,7 +51,7 @@ test("both READMEs document every command, option and technique", () => {
 
 test("the Arabic README keeps periods at the end of sentences", () => {
   let fenced = false;
-  for (const line of read("README.ar.md").split("\n")) {
+  for (const line of arabic().split("\n")) {
     if (line.startsWith("```")) {
       fenced = !fenced;
       continue;
