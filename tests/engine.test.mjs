@@ -168,3 +168,11 @@ test("the diff lights up exactly what changed", () => {
   assert.equal(show("alsouq.com", "alsouq-online.com"), "alsouq[-][o][n][l][i][n][e].com");
   assert.equal(show("example.com", "example.co"), "example.co^");
 });
+
+test("the diff leaves a single letter alone when it stands in its own place", () => {
+  const show = (a, b) => diffMarks(a, b).map((m) => (m.changed ? "[" + m.ch + "]" : m.ch)).join("");
+  assert.equal(show("souq.example", "s0uq.example"), "s[0]uq.example");
+  assert.equal(show("3li.info", "3ii.info"), "3[i]i.info");
+  assert.equal(show("souq.example", "osuq.example"), "[o][s]uq.example");
+  assert.equal(show("example.org", "secure-example.com"), "[s][e][c][u][r][e][-]example.[c][o][m]");
+});

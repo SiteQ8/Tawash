@@ -109,7 +109,9 @@ export function diffMarks(a, b) {
     each side of it. A reader compares names in runs of letters, so a stray
     letter that happens to match inside a changed stretch is shown as part of
     the change: secure-example.com against example.org lifts "secure-" and
-    "com" as wholes instead of a scatter of single letters.
+    "com" as wholes instead of a scatter of single letters. A single letter is
+    kept where both stretches begin or end with it, because there it stands in
+    its own place: s0uq against souq lifts the 0 and leaves the s.
   */
   const walk = (s0, s1, t0, t1) => {
     let best = 0;
@@ -128,7 +130,11 @@ export function diffMarks(a, b) {
       }
     }
     const shortest = Math.min(s1 - s0, t1 - t0);
-    if (best >= 2 || (best === 1 && shortest === 1)) {
+    const inPlace = shortest > 0 && (s[s0] === t[t0] || s[s1 - 1] === t[t1 - 1]);
+    if (best === 1 && inPlace) {
+      [bs, bt] = s[s0] === t[t0] ? [s0, t0] : [s1 - 1, t1 - 1];
+    }
+    if (best >= 2 || (best === 1 && (shortest === 1 || inPlace))) {
       walk(s0, bs, t0, bt);
       walk(bs + best, s1, bt + best, t1);
       return;
