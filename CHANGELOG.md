@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- An About page that says what Tawash adds to the book Cybersecurity in the Gulf, a short note on the first visit and a tour of the page.
+- The Arabic is rewritten in plainer words, without diacritics and with Western digits, and it is now in the page itself, so it can be read before the script starts.
+- Statuses are named in words and colour, without dots, and commands wrap on phones.
+
 ## 1.2.0 (2026-11-06)
 
 - A new design for the page at https://tawash.3li.info/. The night palette is calmer, a single brass line marks the current choice, and Reem Kufi is kept for the wordmark alone.

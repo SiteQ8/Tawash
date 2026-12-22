@@ -87,12 +87,12 @@ test("Arabic plurals cover every category and read correctly", () => {
     assert.deepEqual(Object.keys(forms.ar).sort(), ["few", "many", "one", "other", "two", "zero"], key);
     assert.deepEqual(Object.keys(forms.en).sort(), ["one", "other"], key);
   }
-  assert.equal(plural("found", 0, "ar"), "لا يوجد أي نطاق شبيه مسجّل");
-  assert.equal(plural("found", 1, "ar"), "يوجد نطاق شبيه واحد مسجّل");
-  assert.equal(plural("found", 2, "ar"), "يوجد نطاقان شبيهان مسجّلان");
-  assert.equal(plural("found", 7, "ar"), "يوجد 7 نطاقات شبيهة مسجّلة");
-  assert.equal(plural("found", 25, "ar"), "يوجد 25 نطاقاً شبيهاً مسجّلاً");
-  assert.equal(plural("found", 300, "ar"), "يوجد 300 نطاق شبيه مسجّل");
+  assert.equal(plural("found", 0, "ar"), "لا يوجد أي نطاق شبيه مسجل");
+  assert.equal(plural("found", 1, "ar"), "يوجد نطاق شبيه واحد مسجل");
+  assert.equal(plural("found", 2, "ar"), "يوجد نطاقان شبيهان مسجلان");
+  assert.equal(plural("found", 7, "ar"), "يوجد 7 نطاقات شبيهة مسجلة");
+  assert.equal(plural("found", 25, "ar"), "يوجد 25 نطاقا شبيها مسجلا");
+  assert.equal(plural("found", 300, "ar"), "يوجد 300 نطاق شبيه مسجل");
   assert.equal(plural("found", 1, "en"), "1 lookalike exists");
   assert.equal(plural("found", 3, "en"), "3 lookalikes exist");
 });

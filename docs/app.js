@@ -56,7 +56,7 @@ function rich(text) {
     .replace(/\b(\d{4}-\d{2}-\d{2})\b/g, '<span class="nobreak">$1</span>');
 }
 const ui = (key, vars) => t("ui." + key, state.lang, vars);
-const number = (n) => new Intl.NumberFormat(state.lang === "ar" ? "ar-KW" : "en").format(n);
+const number = (n) => new Intl.NumberFormat(state.lang === "ar" ? "ar-KW-u-nu-latn" : "en").format(n);
 
 function initialLang() {
   const param = new URLSearchParams(location.search).get("lang");
@@ -76,6 +76,7 @@ function applyLang() {
   root.dir = state.lang === "ar" ? "rtl" : "ltr";
   document.title = ui("title");
   for (const el of document.querySelectorAll("[data-t]")) el.innerHTML = rich(ui(el.dataset.t));
+  delete root.dataset.wait;
   for (const el of document.querySelectorAll("[data-t-aria]")) el.setAttribute("aria-label", ui(el.dataset.tAria));
   const button = $("#lang");
   button.textContent = state.lang === "ar" ? "English" : "العربية";

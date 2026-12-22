@@ -1,30 +1,39 @@
-<p align="center"><img src="docs/og.png" alt="Tawash, lookalike domain finder for Kuwait" width="760"></p>
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Tawash">
+  </picture>
+</p>
+<!-- /logo -->
 
-# Tawash (طوّاش)
+# Tawash (طواش)
 
-Tawash is a threat intelligence tool that finds the lookalike domains made to pass for Kuwait's real ones. Give it a domain and it searches DNS for the lookalikes registered against it: typos, swapped letters, foreign characters and Latin spellings of Arabic names. It also watches the daily list of newly registered domains and the certificate transparency logs for names that borrow an official Kuwaiti brand.
+Tawash is a threat intelligence tool that searches for the lookalike domains made to pass for Kuwait's real ones. Give it a domain and it asks DNS about the names registered to look like it: typos, swapped letters, foreign characters and other Latin spellings of an Arabic name. It also watches the daily list of newly registered domains and the certificate transparency logs for names that borrow an official Kuwaiti brand.
 
 [اقرأ بالعربية](README.ar.md)
 
-Try it in the browser at **https://tawash.3li.info/**, or from a terminal:
+Use it in the browser at https://tawash.3li.info/ or from the command line:
 
 ```sh
 npx github:SiteQ8/Tawash scan example.com
 ```
 
-It needs Node.js 20 or newer and nothing else. There are no dependencies to install.
+It needs Node.js 20 or newer and has no packages to install.
+
+![The finder, with one lookalike explained](docs/about/shot-en.webp)
 
 ## Why the name
 
-In Kuwait's pearling days the tawash was the pearl merchant who sailed out to the diving ships and examined every pearl before he paid for it. Tawash examines domains the same way, looking for the ones made to pass for the real thing.
+In Kuwait's pearling days the tawash was the pearl merchant who sailed out to the diving ships and examined every pearl before he paid for it. Tawash examines domains the same way, to tell the imitation from the real one.
 
 ## What it does
 
-Tawash brings two well known approaches together and tunes them for Kuwait.
+Tawash joins two well known approaches and tunes them for Kuwait.
 
-The first searches for the registered lookalikes of one domain, the way CIRCL's typosquatting finder does. Tawash covers every technique CIRCL documents and adds three that matter here: Latin spellings of Arabic names (souq, souk and suq), the lure words scammers in Kuwait glue to a brand (kw, q8, knet, pay, login), and the Gulf endings a name gets moved to (com.kw, gov.kw, sa, ae). It learns the original's name and mail servers on its own, so lookalikes the brand already owns are marked as yours instead of raising an alarm, and it reads each lookalike's registration date from RDAP, because a name registered last week matters more than one registered in 1996.
+The first searches for the registered lookalikes of one domain, the way CIRCL's typosquatting finder does. Tawash covers every technique CIRCL documents and adds three that matter here: Latin spellings of Arabic names (souq, souk and suq), the lure words that scams in Kuwait join to a name (kw, q8, pay, login), and the Gulf endings a name gets moved to (com.kw, gov.kw, sa, ae). It learns the original's name and mail servers on its own, so lookalikes the brand already owns are marked as yours instead of raising an alarm, and it reads each lookalike's registration date from RDAP, because a name registered last week matters more than one registered in 1996.
 
-The second watches what is being registered, the way openSquat does. Every day WhoisDS publishes around seventy thousand newly registered domains, and every public TLS certificate lands in certificate transparency logs. Tawash matches both against a watchlist, which can be every official body in the [Asli registry](https://asli.3li.info/) with a single flag.
+The second watches what is being registered, the way openSquat does. WhoisDS publishes around seventy thousand newly registered domains a day, and every public TLS certificate is written to certificate transparency logs. Tawash matches both against a watchlist, which can be every official body in the [Asli registry](https://asli.3li.info/) with a single flag.
 
 The same engine runs in the browser and on the command line. The web finder needs no server: your browser asks DNS itself. By default the search tries a fixed set of common and Gulf endings, and with `--all-tlds`, or the matching option on the page, it tries every ending IANA lists today, about 1,400, which takes longer.
 
@@ -132,7 +141,7 @@ Exit codes: 0 done, 1 error, 2 wrong usage, 3 a score reached `--fail-on`, 4 the
 |---|---|---|
 | `homoglyph` | letters that look alike, including Cyrillic and Greek ones | `example.com` to `examp1e.com` or `exаmple.com` |
 | `transliteration` | other Latin spellings of an Arabic name | `souq.example` to `souk.example` or `suq.example` |
-| `kuwait-affix` | the name glued to lure words scammers in Kuwait use | `example.com` to `example-kw.com` or `knetexample.com` |
+| `kuwait-affix` | the name joined to a lure word that scams in Kuwait use | `example.com` to `example-kw.com` or `payexample.com` |
 | `omission` | one letter left out | `example.com` to `exmple.com` |
 | `repetition` | one letter typed twice | `example.com` to `exxample.com` |
 | `transposition` | two neighbouring letters swapped | `example.com` to `exmaple.com` |
@@ -163,7 +172,7 @@ Exit codes: 0 done, 1 error, 2 wrong usage, 3 a score reached `--fail-on`, 4 the
 | Registered | exists in DNS with no web address yet, or its name servers do not answer |
 | Yours | shares name or mail servers with the original, so it most likely has the same owner |
 | Not found | nobody has registered it |
-| Unknown | the lookup failed twice |
+| Unknown | DNS gave no answer on two tries |
 
 The score adds up evidence and every point comes with a reason you can check. It says where to look first, not whether a site is a scam. Most short names were registered decades ago by people with no interest in Kuwait, and nearly all of them answer on the web and take mail, so those facts earn little while intent and recency earn the most.
 
@@ -190,7 +199,14 @@ The score adds up evidence and every point comes with a reason you can check. It
 
 ## What counts as yours
 
-A lookalike is marked as yours only on evidence that is hard to fake: its name servers sit inside the original domain (ns1.example.com), it has exactly the original's name servers and they are not a registrar's shared ones, it uses one of the original's mail hosts and that host is tenant specific, or it uses a server you listed with `--known-ns` or `--known-mx`. Sharing GoDaddy's name servers or Google's mail hosts proves nothing, so it does not count.
+A lookalike is marked as yours only on evidence that is hard to fake, one of four:
+
+- its name servers sit inside the original domain, such as `ns1.example.com`
+- it has exactly the original's name servers, and they are not a registrar's shared ones
+- it uses one of the original's mail hosts, and that host serves one tenant only
+- it uses a server you listed with `--known-ns` or `--known-mx`
+
+Sharing GoDaddy's name servers or Google's mail hosts proves nothing, so it does not count.
 
 ## Output formats
 
@@ -230,7 +246,7 @@ Data comes from [WhoisDS](https://www.whoisds.com/newly-registered-domains) (new
 
 ```sh
 node --test                        # every test, no network needed
-node scripts/sync-web.mjs          # copy src/engine into docs/js/engine after changing the engine
+node scripts/sync-web.mjs          # copy src/engine into docs/js/engine and write the Arabic words into the page
 node scripts/sync-web.mjs --check  # the same check CI runs
 ```
 
@@ -240,7 +256,49 @@ The repository runs no scheduled or automatic jobs, so it costs nothing to host:
 
 ## Disclaimer
 
-Tawash is an open source tool for demonstration and testing that shows how lookalike domains can be found. Its results come from public DNS and registry data at the moment of the search, may be incomplete or out of date, and are not a judgement about any domain or its owner. It is provided as is, without any warranty, and its authors accept no liability for its use or for any decision based on it, as the [MIT licence](LICENSE) states.
+Tawash is for demonstration and testing: it shows how lookalike domains can be found. Its results come from public DNS and registry data at the moment of the search, may be incomplete or out of date, and are not a judgement about any domain or its owner. It is provided as is, without any warranty, and its author accepts no liability for its use or for any decision based on it, as the [MIT licence](LICENSE) states.
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Tawash is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new way of imitating a domain turns up, it is added to Tawash and tested there first, and its example then moves into the book. It adds:
+
+- An exercise in searching certificate transparency logs for names that resemble your organisation's (chapter 7, Cryptography and Trust Infrastructure)
+- The twenty four ways a domain is imitated, each with an example (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- A worked example of sorting findings by a score with its reasons, then exporting them to MISP and STIX for review (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://tawash.3li.info/about/en/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+طواش أداة لرصد التهديدات تبحث عن النطاقات المسجلة التي تقلد نطاقا تحدده، لمن يحمي اسم جهته وعملاءها في الكويت.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+حين يظهر أسلوب جديد في تقليد النطاقات يضاف إلى طواش ويختبر فيه أولا، ثم ينتقل مثاله إلى الكتاب.
+
+- الأساليب الأربعة والعشرون في تقليد النطاقات، ولكل أسلوب منها مثال (الفصل 2، التهديدات والمهاجمون)
+- تمرين على البحث في سجلات شفافية الشهادات عن اسم يشبه اسم جهتك (الفصل 5، التشفير)
+- مثال على فرز النتائج بدرجة ومعها أسبابها، ثم تصديرها إلى MISP وSTIX للمراجعة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+
+في [صفحة عن الأداة](https://tawash.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## Licence
 

@@ -96,7 +96,7 @@ function source(r, lang) {
 }
 
 function why(r, lang) {
-  return (r.reasons || []).map((x) => plainText(reasonText(x, lang))).join("; ");
+  return (r.reasons || []).map((x) => plainText(reasonText(x, lang))).join(lang === "ar" ? "، " : "; ");
 }
 
 /* A cell that starts like a formula is neutralised, because page titles come from strangers. */

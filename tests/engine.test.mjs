@@ -103,7 +103,7 @@ test("the Kuwait specific techniques cover the scam patterns seen here", () => {
   const all = (d) => permute(d).map((c) => c.unicode);
   assert.ok(all("example.com").includes("example-kw.com"));
   assert.ok(all("example.com").includes("exampleq8.com"));
-  assert.ok(all("example.com").includes("knetexample.com"));
+  assert.ok(all("example.com").includes("payexample.com"));
   assert.ok(all("example.gov.kw").includes("example-gov-kw.com"));
   assert.ok(all("example.gov.kw").includes("example.com.kw"));
   assert.ok(all("example.com").includes("example.com.kw"));

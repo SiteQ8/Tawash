@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>طوّاش، كاشف النطاقات الشبيهة في الكويت</title>
-  <meta name="description" content="Tawash finds the lookalike domains made to pass for Kuwait's real ones: typos, lookalike characters and Latin spellings of Arabic names, checked live in DNS.">
+  <title>طواش، كاشف النطاقات الشبيهة في الكويت</title>
+  <meta name="description" content="يبحث طواش عن النطاقات التي تقلد نطاقات الكويت، من أخطاء الكتابة والحروف المتشابهة إلى الكتابات اللاتينية للأسماء العربية، ويسأل نظام أسماء النطاقات عن كل اسم منها.">
   <meta name="theme-color" content="#0B2A33">
   <meta name="color-scheme" content="dark">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="طوّاش Tawash">
-  <meta property="og:description" content="يكشف طوّاش النطاقات التي صُنعت لتبدو كأنها نطاقات الكويت الأصلية. Finds the domains made to pass for Kuwait's real ones.">
+  <meta property="og:title" content="طواش | Tawash">
+  <meta property="og:description" content="يكشف النطاقات التي تقلد نطاقات الكويت. Finds the domains made to pass for Kuwait's real ones.">
   <meta property="og:image" content="https://tawash.3li.info/og.png">
   <meta property="og:url" content="https://tawash.3li.info/">
   <link rel="canonical" href="https://tawash.3li.info/">
@@ -19,13 +19,30 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Readex+Pro:wght@400;500;600&family=Reem+Kufi:wght@700&display=swap">
   <link rel="stylesheet" href="style.css">
+  <!-- The words below are Arabic. A visitor who reads English waits for the script to write them, for three seconds at most. -->
+  <script>
+    (() => {
+      const param = new URLSearchParams(location.search).get("lang");
+      let saved = null;
+      try { saved = localStorage.getItem("tawash.lang"); } catch { /* private mode */ }
+      if ((param || saved) !== "en") return;
+      const root = document.documentElement;
+      root.lang = "en";
+      root.dir = "ltr";
+      root.dataset.wait = "";
+      setTimeout(() => { delete root.dataset.wait; }, 3000);
+    })();
+  </script>
+<link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
   <header class="top">
     <div class="wrap top-row">
-      <p class="mark"><span class="pearl" aria-hidden="true"></span><span data-t="brand"></span></p>
+      <p class="mark"><span class="pearl" aria-hidden="true"></span><span data-t="brand">طواش</span></p>
       <div class="top-links">
-        <a href="https://github.com/SiteQ8/Tawash" data-t="source"></a>
+        <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن طواش</span><span data-l="en" lang="en">About</span></a>
+        <button type="button" class="sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
+        <a class="source" href="https://github.com/SiteQ8/Tawash" data-t="source">الشيفرة على GitHub</a>
         <button type="button" class="lang" id="lang" lang="en">English</button>
       </div>
     </div>
@@ -34,100 +51,100 @@
   <main id="finder">
     <div class="wrap hero">
       <div class="hero-main">
-        <h1 data-t="tagline"></h1>
-        <p class="lede" data-t="lede"></p>
+        <h1 data-t="tagline">يكشف النطاقات التي تقلد نطاقات الكويت</h1>
+        <p class="lede" data-t="lede">اكتب نطاقا، فيبحث طواش عن الأسماء المسجلة التي تشبهه، من أخطاء الكتابة والحروف المبدلة إلى الحروف الأجنبية والكتابات اللاتينية للأسماء العربية، ثم يسأل نظام أسماء النطاقات عن كل اسم منها.</p>
 
         <form id="form" class="probe" novalidate autocomplete="off">
-          <label for="domain" class="field-label" data-t="label"></label>
+          <label for="domain" class="field-label" data-t="label">النطاق</label>
           <div class="probe-frame">
             <input id="domain" name="d" type="text" inputmode="url" spellcheck="false" dir="ltr"
                    autocapitalize="off" autocorrect="off" required aria-describedby="error">
-            <button type="submit" id="go" class="go"><span class="go-label" data-t="scan"></span></button>
+            <button type="submit" id="go" class="go"><span class="go-label" data-t="scan">ابحث عن الشبيه</span></button>
           </div>
           <p id="error" class="error" role="alert" hidden></p>
 
           <details class="options" id="options">
-            <summary><span class="options-title" data-t="options"></span><span class="options-state" id="options-state"></span></summary>
+            <summary><span class="options-title" data-t="options">خيارات</span><span class="options-state" id="options-state"></span></summary>
             <div class="options-body">
               <fieldset class="techniques">
-                <legend data-t="techniques"></legend>
+                <legend data-t="techniques">الأساليب</legend>
                 <div class="technique-tools">
-                  <button type="button" id="all-on" class="small" data-t="all"></button>
-                  <button type="button" id="all-off" class="small" data-t="none"></button>
+                  <button type="button" id="all-on" class="small" aria-label="الكل" data-t-aria="all" data-t="all">الكل</button>
+                  <button type="button" id="all-off" class="small" aria-label="إلغاء الكل" data-t-aria="none" data-t="none">إلغاء الكل</button>
                 </div>
                 <div id="technique-list" class="technique-list"></div>
-                <label class="every-tld"><input type="checkbox" id="all-tlds"><span data-t="allTlds"></span></label>
+                <label class="every-tld"><input type="checkbox" id="all-tlds"><span data-t="allTlds">ابحث في كل النهايات المدرجة لدى IANA، وعددها نحو 1400، وهذا يأخذ وقتا أطول</span></label>
               </fieldset>
               <div class="known">
-                <label><span data-t="knownNs"></span><input id="known-ns" type="text" dir="ltr" spellcheck="false"></label>
-                <label><span data-t="knownMx"></span><input id="known-mx" type="text" dir="ltr" spellcheck="false"></label>
-                <p class="hint" data-t="knownHint"></p>
+                <label><span data-t="knownNs">خوادم الأسماء لديك</span><input id="known-ns" type="text" dir="ltr" spellcheck="false"></label>
+                <label><span data-t="knownMx">خوادم البريد لديك</span><input id="known-mx" type="text" dir="ltr" spellcheck="false"></label>
+                <p class="hint" data-t="knownHint">كل نطاق شبيه يستخدم هذه الخوادم يظهر تابعا لك، ويقرأ طواش خوادم النطاق الذي تكتبه دون أن تذكرها.</p>
               </div>
-              <label class="exclude"><span data-t="exclude"></span>
+              <label class="exclude"><span data-t="exclude">استبعد هذه النطاقات</span>
                 <textarea id="exclude" rows="3" dir="ltr" spellcheck="false" aria-describedby="exclude-hint"></textarea>
-                <span class="hint" id="exclude-hint" data-t="excludeHint"></span>
+                <span class="hint" id="exclude-hint" data-t="excludeHint">نطاق واحد في كل سطر</span>
               </label>
             </div>
           </details>
         </form>
-        <p class="idle-hint" id="idle" data-t="idle"></p>
+        <p class="idle-hint" id="idle" data-t="idle">البحث كله في متصفحك، ولا يصل إلى طواش شيء منه.</p>
       </div>
 
       <aside class="specimen" id="specimen" aria-labelledby="specimen-title">
-        <h2 id="specimen-title" data-t="specimenTitle"></h2>
+        <h2 id="specimen-title" data-t="specimenTitle">كيف تقرأ النتيجة</h2>
         <div class="specimen-stage" id="specimen-stage">
           <dl class="specimen-pair">
-            <div><dt data-t="original"></dt><dd><code dir="ltr" id="specimen-original"></code></dd></div>
-            <div><dt data-t="lookalike"></dt><dd><code dir="ltr" class="loupe" id="specimen-candidate"></code><span class="ascii" id="specimen-ascii"></span></dd></div>
+            <div><dt data-t="original">الأصل</dt><dd><code dir="ltr" id="specimen-original"></code></dd></div>
+            <div><dt data-t="lookalike">الشبيه</dt><dd><code dir="ltr" class="loupe" id="specimen-candidate"></code><span class="ascii" id="specimen-ascii"></span></dd></div>
           </dl>
           <p class="specimen-how" id="specimen-about"></p>
         </div>
         <div class="specimen-picks" id="specimen-picks" role="group" aria-labelledby="specimen-title"></div>
-        <p class="specimen-note" data-t="specimenNote"></p>
+        <p class="specimen-note" data-t="specimenNote">مثال على النطاق المحجوز للأمثلة، وليس نتيجة فحص.</p>
       </aside>
     </div>
 
     <section id="run" class="wrap run" hidden aria-labelledby="results-title">
-      <h2 id="results-title" class="visually-hidden" data-t="results"></h2>
+      <h2 id="results-title" class="visually-hidden" data-t="results">النتائج</h2>
       <div class="board">
         <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-t-aria="progress">
           <span id="meter-fill"></span>
         </div>
         <div class="tally" role="group" data-t-aria="filtersLabel">
-          <button type="button" class="lead" data-filter="found" aria-pressed="true"><span class="tally-label" data-t="filterFound"></span><span class="tally-figure" id="n-exist">0</span></button>
-          <button type="button" data-filter="live" aria-pressed="false"><span class="tally-label" data-t="filterLive"></span><span class="tally-figure" id="n-live">0</span></button>
-          <button type="button" data-filter="known" aria-pressed="false"><span class="tally-label" data-t="filterKnown"></span><span class="tally-figure" id="n-yours">0</span></button>
-          <button type="button" data-filter="all" aria-pressed="false"><span class="tally-label" data-t="filterAll"></span><span class="tally-figure" id="n-checked">0</span></button>
+          <button type="button" class="lead" data-filter="found" aria-pressed="true"><span class="tally-label" data-t="filterFound">الموجودة</span><span class="tally-figure" id="n-exist">0</span></button>
+          <button type="button" data-filter="live" aria-pressed="false"><span class="tally-label" data-t="filterLive">النشطة</span><span class="tally-figure" id="n-live">0</span></button>
+          <button type="button" data-filter="known" aria-pressed="false"><span class="tally-label" data-t="filterKnown">التابعة لك</span><span class="tally-figure" id="n-yours">0</span></button>
+          <button type="button" data-filter="all" aria-pressed="false"><span class="tally-label" data-t="filterAll">كل الأسماء</span><span class="tally-figure" id="n-checked">0</span></button>
         </div>
       </div>
       <p id="note" class="note" hidden></p>
 
       <div class="run-body">
         <div class="run-actions">
-          <h3 data-t="download"></h3>
+          <h3 data-t="download">تنزيل النتائج</h3>
           <div class="exports">
             <button type="button" class="small" data-export="csv">CSV</button>
             <button type="button" class="small" data-export="json">JSON</button>
             <button type="button" class="small" data-export="misp">MISP</button>
             <button type="button" class="small" data-export="stix">STIX</button>
           </div>
-          <button type="button" class="small copy" id="copy" data-t="copyLink"></button>
+          <button type="button" class="small copy" id="copy" data-t="copyLink">انسخ رابط هذا الفحص</button>
         </div>
 
         <div class="run-list">
           <ol id="results" class="results"></ol>
           <p id="empty" class="empty" hidden></p>
           <p class="shown" id="shown" hidden></p>
-          <button type="button" id="more" class="small more" data-t="more" hidden></button>
+          <button type="button" id="more" class="small more" data-t="more" hidden>اعرض المزيد</button>
         </div>
 
         <div class="run-info">
           <section class="panel" aria-labelledby="original-title">
-            <h3 id="original-title" data-t="original"></h3>
+            <h3 id="original-title" data-t="original">الأصل</h3>
             <div id="original" class="original"></div>
           </section>
           <section class="panel" id="technique-panel" aria-labelledby="technique-title" hidden>
-            <h3 id="technique-title" data-t="byTechnique"></h3>
+            <h3 id="technique-title" data-t="byTechnique">النتائج حسب الأسلوب</h3>
             <ol id="by-technique" class="by-technique"></ol>
           </section>
         </div>
@@ -136,41 +153,72 @@
 
     <div class="wrap reference">
       <section class="legend" aria-labelledby="legend-title">
-        <h2 id="legend-title" data-t="statusesTitle"></h2>
+        <h2 id="legend-title" data-t="statusesTitle">معنى الحالات</h2>
         <dl id="statuses" class="statuses"></dl>
-        <p class="score-note" data-t="scoreAbout"></p>
+        <p class="score-note" data-t="scoreAbout">تجمع الدرجة الأدلة المذكورة تحت كل نطاق شبيه، فترشدك إلى ما تبدأ به، لكنها لا تحكم بأن الموقع احتيالي.</p>
       </section>
 
       <section class="story" aria-labelledby="story-title">
-        <h2 id="story-title" data-t="aboutTitle"></h2>
-        <p data-t="about"></p>
+        <h2 id="story-title" data-t="aboutTitle">سبب التسمية</h2>
+        <p data-t="about">كان الطواش في زمن الغوص تاجر لؤلؤ يبحر إلى سفن الغوص، ويفحص كل لؤلؤة قبل أن يدفع ثمنها، وهكذا يفحص طواش النطاقات حتى يفرز المقلد من الأصلي.</p>
       </section>
     </div>
 
     <section class="wrap cli" aria-labelledby="cli-title">
       <div class="cli-text">
-        <h2 id="cli-title" data-t="cliTitle"></h2>
-        <p data-t="cli"></p>
+        <h2 id="cli-title" data-t="cliTitle">من سطر الأوامر</h2>
+        <p data-t="cli">المحرك نفسه يعمل من سطر الأوامر، ويراقب هناك أيضا النطاقات المسجلة حديثا وسجلات شفافية الشهادات، وهي مصادر لا يصل إليها المتصفح.</p>
       </div>
       <!-- example.com is the domain reserved for documentation (RFC 2606), never a real brand. -->
-      <pre dir="ltr"><code>npx github:SiteQ8/Tawash scan example.com
-npx github:SiteQ8/Tawash nrd --keywords watchlist.txt --dns
-npx github:SiteQ8/Tawash watch --keywords watchlist.txt --ct --out reports</code></pre>
+      <pre dir="ltr"><code>npx github:SiteQ8/Tawash scan example.com</code><code>npx github:SiteQ8/Tawash nrd --keywords watchlist.txt --dns</code><code>npx github:SiteQ8/Tawash watch --keywords watchlist.txt --ct --out reports</code></pre>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap foot-grid">
-      <p class="privacy"><strong data-t="privacyTitle"></strong> <span data-t="privacy"></span></p>
-      <p class="privacy"><strong data-t="disclaimerTitle"></strong> <span data-t="disclaimer"></span></p>
+      <p class="privacy"><strong data-t="privacyTitle">الخصوصية</strong> <span data-t="privacy">يسأل متصفحك خدمة Google Public DNS عن كل نطاق شبيه، أو Cloudflare إن لم تجب Google، ثم يسأل سجلات النطاقات عن تواريخ التسجيل، ولا يصل إلى طواش شيء من بحثك، وتظهر النطاقات الشبيهة نصا لا روابط حتى لا يفتحها أحد بالخطأ.</span></p>
+      <p class="privacy"><strong data-t="disclaimerTitle">إخلاء المسؤولية</strong> <span data-t="disclaimer">طواش للعرض والتجربة، ويبين كيف يكون البحث عن النطاقات الشبيهة، ونتائجه من البيانات العامة لنظام أسماء النطاقات وسجلات التسجيل وقت البحث، فقد تكون ناقصة أو قديمة، وهي ليست حكما على نطاق ولا على مالكه.</span> <span data-t="terms">الأداة مقدمة كما هي دون أي ضمان، ولا يتحمل مطورها أي مسؤولية عن استخدامها ولا عن قرار يبنى عليها.</span></p>
       <p class="links">
-        <span data-t="licence"></span>
-        <a href="https://github.com/SiteQ8/Tawash" data-t="source"></a>
+        <span data-t="licence">رخصة MIT</span>
+        <a class="sq-l" href="about/"><span data-l="ar" lang="ar">عن طواش</span><span data-l="en" lang="en">About</span></a>
+        <a href="https://github.com/SiteQ8/Tawash" data-t="source">الشيفرة على GitHub</a>
       </p>
     </div>
   </footer>
 
   <p class="visually-hidden" id="live" aria-live="polite"></p>
   <script type="module" src="app.js"></script>
+<!-- guide -->
+<dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
+  <div class="sq-in">
+    <img src="about/mark.svg" width="52" height="52" alt="">
+    <h2 id="sq-nh"><span data-l="ar" lang="ar" dir="rtl">تنويه</span><span data-l="en" lang="en" dir="ltr">Disclaimer</span></h2>
+    <p id="sq-np"><span data-l="ar" lang="ar" dir="rtl">طواش عمل مستقل لعلي العنزي للعرض والتجربة ولا يمثل أي جهة، ونتائجه أسماء تحتاج إلى مراجعة وليست حكما على نطاق ولا على مالكه، وما تفعله بها على مسؤوليتك.</span><span data-l="en" lang="en" dir="ltr">Tawash is independent work by Ali AlEnezi, made for demonstration and testing, and it represents no organisation. Its results are names to review, not a judgement about a domain or its owner, and what you do with them is your own responsibility.</span></p>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-enter autofocus><span data-l="ar" lang="ar" dir="rtl">ابدأ الاستخدام</span><span data-l="en" lang="en" dir="ltr">Continue</span></button>
+      <button type="button" class="sq-text" data-tour><span data-l="ar" lang="ar" dir="rtl">جولة في الأداة</span><span data-l="en" lang="en" dir="ltr">Take the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<dialog class="sq sq-tour" id="sq-tour" aria-label="جولة في الأداة | A tour of the tool">
+  <div class="sq-ring" aria-hidden="true"></div>
+  <div class="sq-card">
+    <p class="sq-n"></p>
+    <div aria-live="polite">
+      <div class="sq-step" data-at=".probe-frame" hidden><h2><span data-l="ar" lang="ar" dir="rtl">اكتب النطاق</span><span data-l="en" lang="en" dir="ltr">Type the domain</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب نطاق جهتك أو نطاقا تحميه، ثم ابدأ البحث.</span><span data-l="en" lang="en" dir="ltr">Type your organisation&#x27;s domain, or one you protect, and start the search.</span></p></div>
+      <div class="sq-step" data-at="#options" hidden><h2><span data-l="ar" lang="ar" dir="rtl">ما يشمله البحث</span><span data-l="en" lang="en" dir="ltr">What the search covers</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اختر الأساليب والنهايات، واذكر خوادمك حتى تظهر نطاقاتك تابعة لك.</span><span data-l="en" lang="en" dir="ltr">Choose the techniques and the endings, and list your own servers so that your domains are marked as yours.</span></p></div>
+      <div class="sq-step" data-at="#specimen" hidden><h2><span data-l="ar" lang="ar" dir="rtl">كيف تقرأ النتيجة</span><span data-l="en" lang="en" dir="ltr">How to read a result</span></h2><p><span data-l="ar" lang="ar" dir="rtl">الأحرف المظللة هي ما يختلف عن الأصل، فاختر أسلوبا لترى مثاله.</span><span data-l="en" lang="en" dir="ltr">The highlighted letters are what differs from the original. Pick a technique to see its example.</span></p></div>
+      <div class="sq-step" data-at=".legend" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الحالات والدرجة</span><span data-l="en" lang="en" dir="ltr">Statuses and score</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا معنى كل حالة تظهر في النتائج، وما تقوله الدرجة وما لا تقوله.</span><span data-l="en" lang="en" dir="ltr">What each status in the results means, and what the score does and does not say.</span></p></div>
+      <div class="sq-step" data-at=".cli pre" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المراقبة اليومية</span><span data-l="en" lang="en" dir="ltr">The daily watch</span></h2><p><span data-l="ar" lang="ar" dir="rtl">من سطر الأوامر تراقب النطاقات المسجلة حديثا وسجلات الشهادات لقائمة تكتبها.</span><span data-l="en" lang="en" dir="ltr">From the command line you can watch newly registered domains and certificate logs for a list you write.</span></p></div>
+    </div>
+    <div class="sq-go">
+      <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>
+      <button type="button" class="sq-text" data-back><span data-l="ar" lang="ar" dir="rtl">السابق</span><span data-l="en" lang="en" dir="ltr">Back</span></button>
+      <button type="button" class="sq-text" data-end><span data-l="ar" lang="ar" dir="rtl">إنهاء الجولة</span><span data-l="en" lang="en" dir="ltr">End the tour</span></button>
+    </div>
+  </div>
+</dialog>
+<script src="about/guide.js" data-key="tawash-notice" defer></script>
+<!-- /guide -->
 </body>
 </html>

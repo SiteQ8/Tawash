@@ -27,7 +27,7 @@ export function table(results, lang = "en") {
   const lines = [];
   for (const r of results) {
     const shown = r.unicode && r.unicode !== r.domain ? `${r.unicode} (${r.domain})` : r.domain;
-    const why = (r.reasons || []).map((x) => plainText(reasonText(x, lang))).join("; ");
+    const why = (r.reasons || []).map((x) => plainText(reasonText(x, lang))).join(lang === "ar" ? "، " : "; ");
     const head = [
       paint(LEVEL[r.level] || "0", pad(r.score, 4)),
       paint(STATUS[r.status] || "0", pad(t("status." + r.status, lang), 12)),
@@ -42,7 +42,7 @@ export function table(results, lang = "en") {
 
 export function summary(report, lang = "en") {
   const exists = report.results.filter((r) => r.status === "live" || r.status === "registered").length;
-  const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-KW" : "en");
+  const fmt = new Intl.NumberFormat(lang === "ar" ? "ar-KW-u-nu-latn" : "en");
   const parts = [];
   if (report.kind === "scan") parts.push(plural("searched", report.results.length, lang, (n) => fmt.format(n)));
   parts.push(plural("found", exists, lang, (n) => fmt.format(n)));
