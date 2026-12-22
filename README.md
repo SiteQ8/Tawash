@@ -7,7 +7,7 @@
 </p>
 <!-- /logo -->
 
-# Tawash (طواش)
+# Tawash | طواش
 
 Tawash is a threat intelligence tool that searches for the lookalike domains made to pass for Kuwait's real ones. Give it a domain and it asks DNS about the names registered to look like it: typos, swapped letters, foreign characters and other Latin spellings of an Arabic name. It also watches the daily list of newly registered domains and the certificate transparency logs for names that borrow an official Kuwaiti brand.
 
@@ -29,7 +29,7 @@ In Kuwait's pearling days the tawash was the pearl merchant who sailed out to th
 
 ## What it does
 
-Tawash joins two well known approaches and tunes them for Kuwait.
+Tawash joins two well-known approaches and tunes them for Kuwait.
 
 The first searches for the registered lookalikes of one domain, the way CIRCL's typosquatting finder does. Tawash covers every technique CIRCL documents and adds three that matter here: Latin spellings of Arabic names (souq, souk and suq), the lure words that scams in Kuwait join to a name (kw, q8, pay, login), and the Gulf endings a name gets moved to (com.kw, gov.kw, sa, ae). It learns the original's name and mail servers on its own, so lookalikes the brand already owns are marked as yours instead of raising an alarm, and it reads each lookalike's registration date from RDAP, because a name registered last week matters more than one registered in 1996.
 
@@ -108,7 +108,7 @@ Official domains are never reported, and their names become keywords too. Names 
 | `--format <f>` | `table`, `json`, `csv`, `misp`, `stix` or `md` |
 | `--out <path>` | write to a file, or to a folder for `watch` |
 | `--lang <en\|ar>` | language of statuses and reasons |
-| `--algorithms <list>` | comma separated techniques for `scan` and `candidates` |
+| `--algorithms <list>` | comma-separated techniques for `scan` and `candidates` |
 | `--all` | show every lookalike, not only the ones that exist |
 | `--doh <google\|cloudflare>` | resolve over DNS over HTTPS instead of the system resolver |
 | `--resolver <ip,ip>` | use these DNS servers |
@@ -116,7 +116,7 @@ Official domains are never reported, and their names become keywords too. Names 
 | `--known-ns <list>` | name servers that are yours |
 | `--known-mx <list>` | mail servers that are yours |
 | `--exclude <file>` | domains to leave out, one per line |
-| `--all-tlds` | search every top level ending IANA lists, about 1,400, which takes longer |
+| `--all-tlds` | search every top-level ending IANA lists, about 1,400, which takes longer |
 | `--web` | fetch live lookalikes and compare their pages with the original |
 | `--certs` | look up recent certificates of live lookalikes |
 | `--claim <text>` | a name the organisation goes by, looked for on lookalike pages, repeatable |
@@ -158,8 +158,8 @@ Exit codes: 0 done, 1 error, 2 wrong usage, 3 a score reached `--fail-on`, 4 the
 | `subdomain` | a dot inside the name, so part of the brand becomes a subdomain | `example.com` to `exam.ple.com` |
 | `missing-dot` | a dot left out | `example.com` to `wwwexample.com` |
 | `dot-to-dash` | a dot turned into a hyphen | `example.gov.kw` to `example-gov-kw.com` |
-| `wrong-sld` | another second level ending | `example.gov.kw` to `example.com.kw` |
-| `wrong-tld` | another top level ending, Gulf ones included, and every ending IANA lists with `--all-tlds` | `example.com` to `example.com.kw` or `example.xyz` |
+| `wrong-sld` | another second-level ending | `example.gov.kw` to `example.com.kw` |
+| `wrong-tld` | another top-level ending, Gulf ones included, and every ending IANA lists with `--all-tlds` | `example.com` to `example.com.kw` or `example.xyz` |
 | `add-tld` | a country code added after the whole domain | `example.com` to `example.com.ae` |
 | `dynamic-dns` | the name under free dynamic DNS services | `example.com` to `example.duckdns.org` |
 | `bitsquatting` | one bit flipped, the error a faulty memory chip makes | `example.com` to `exampde.com` |
@@ -246,13 +246,13 @@ Data comes from [WhoisDS](https://www.whoisds.com/newly-registered-domains) (new
 
 ```sh
 node --test                        # every test, no network needed
-node scripts/sync-web.mjs          # copy src/engine into docs/js/engine and write the Arabic words into the page
+node scripts/sync-web.mjs          # copy the engine and the Arabic words into the page
 node scripts/sync-web.mjs --check  # the same check CI runs
 ```
 
 The repository runs no scheduled or automatic jobs, so it costs nothing to host: the site is static and every search runs in the visitor's browser, and CI only runs when someone starts it by hand from the Actions tab.
 
-`src/engine` runs unchanged in Node and in the browser, and `docs/js/engine` is a byte for byte copy that the tests hold in step. `src/node` holds what only Node can do: the system resolver, zip files, the daily list, certificate logs and page checks. Every string lives in `src/engine/strings.js` in English and Arabic, and the tests fail when one language lacks a string, when placeholders differ, or when the Arabic breaks its punctuation rules.
+`src/engine` runs unchanged in Node and in the browser, and `docs/js/engine` is a byte-for-byte copy that the tests hold in step. `src/node` holds what only Node can do: the system resolver, zip files, the daily list, certificate logs and page checks. Every string lives in `src/engine/strings.js` in English and Arabic, and the tests fail when one language lacks a string, when placeholders differ, or when the Arabic breaks its punctuation rules.
 
 ## Disclaimer
 
