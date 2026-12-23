@@ -2,37 +2,37 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Readex+Pro:wght@400;500&family=Reem+Kufi:wght@700&display=block">
 <style>
-  html, body { margin: 0; width: 1200px; height: 630px; background: #0B2A33; color: #EEF1EC; font-family: "Readex Pro", sans-serif; }
-  .card { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 64px 72px; display: grid; grid-template-rows: auto 1fr auto; }
-  .mark { display: flex; align-items: center; gap: 22px; }
-  .pearl { position: relative; width: 44px; height: 44px; border-radius: 50%; background: #EEF1EC; outline: 4px solid #C8A15A; outline-offset: 5px; }
-  .pearl::after { content: ""; position: absolute; top: 22%; left: 24%; width: 26%; height: 26%; border-radius: 50%; background: #0B2A33; opacity: 0.18; }
-  .ar { font-family: "Reem Kufi", sans-serif; font-weight: 700; font-size: 104px; line-height: 1; }
-  .en { font-size: 40px; font-weight: 500; color: #9DB7BA; margin-inline-start: 10px; }
-  .lines { align-self: center; direction: ltr; display: grid; gap: 14px; font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: 44px; }
-  .lines div { display: flex; gap: 28px; align-items: baseline; }
-  .lines small { font-family: "Readex Pro", sans-serif; font-size: 22px; color: #9DB7BA; min-width: 240px; }
-  .d { background: #EEF1EC; color: #0B2A33; border-radius: 4px; padding: 0 0.06em; }
-  .foot { display: flex; justify-content: space-between; align-items: end; font-size: 27px; color: #9DB7BA; }
-  .foot b { color: #EEF1EC; font-weight: 500; }
-  .url { direction: ltr; font-family: "IBM Plex Mono", monospace; font-size: 24px; color: #C8A15A; }
+  @font-face { font-family: "Plex"; font-weight: 700; src: url("../docs/about/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2"); unicode-range: U+0600-06FF; }
+  @font-face { font-family: "Plex"; font-weight: 500; src: url("../docs/about/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2"); unicode-range: U+0600-06FF; }
+  @font-face { font-family: "Plex"; font-weight: 700; src: url("../docs/about/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+  @font-face { font-family: "Plex"; font-weight: 500; src: url("../docs/about/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+  @font-face { font-family: "Plex Mono"; font-weight: 500; src: url("../docs/about/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+  @font-face { font-family: "Plex Mono"; font-weight: 500; src: url("../docs/about/fonts/ibm-plex-mono-cyrillic-500-normal.woff2") format("woff2"); unicode-range: U+0400-045F; }
+  html, body { margin: 0; width: 1200px; height: 630px; background: #0B2A33; color: #EEF1EC; font: 500 28px/1.6 "Plex", sans-serif; }
+  .card { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 54px 64px; overflow: hidden; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #C8A15A; padding-bottom: 22px; }
+  .head b { font-weight: 700; font-size: 92px; line-height: 1.15; }
+  .head b[lang=en] { font-size: 84px; letter-spacing: -.02em; }
+  .names { direction: ltr; position: absolute; left: 64px; top: 236px; width: 590px; font: 500 34px/1 "Plex Mono", monospace; }
+  .names div { padding: 25px 0; border-bottom: 1px solid #21454E; }
+  .names i { font-style: normal; color: #DDB870; box-shadow: inset 0 -3px 0 #DDB870; padding-bottom: 6px; }
+  .say { position: absolute; right: 64px; top: 252px; width: 400px; font-size: 32px; line-height: 1.7; }
+  .say span { display: block; direction: ltr; text-align: right; font-size: 24px; line-height: 1.5; margin-top: 18px; color: #B4C8CA; }
+  .url { position: absolute; right: 64px; bottom: 54px; direction: ltr; font: 500 24px/1 "Plex Mono", monospace; color: #C8A15A; }
 </style>
 </head>
 <body>
   <div class="card">
-    <div class="mark"><span class="pearl"></span><span class="ar">طواش</span><span class="en">Tawash</span></div>
-    <div class="lines">
-      <div><small>original</small><span>example.com</span></div>
-      <div><small>lookalike characters</small><span>ex<span class="d">а</span>mple.com</span></div>
-      <div><small>Kuwait lure words</small><span>example<span class="d">-kw</span>.com</span></div>
-      <div><small>other ending</small><span>example.com<span class="d">.kw</span></span></div>
+    <div class="head"><b>طواش</b><b lang="en" dir="ltr">Tawash</b></div>
+    <div class="names">
+      <div>example<i>-pay</i>.com</div>
+      <div>ex<i>а</i>mple.com</div>
+      <div>example.com<i>.kw</i></div>
+      <div>examp<i>el</i>.com</div>
     </div>
-    <div class="foot">
-      <span><b>يكشف النطاقات التي تقلد نطاقات الكويت</b><br>Finds the domains made to pass for Kuwait's real ones</span>
-      <span class="url">tawash.3li.info</span>
-    </div>
+    <div class="say">اكتب نطاقك واعرف أي الأسماء المشابهة له مسجل الآن<span>See which names like your domain are already registered</span></div>
+    <div class="url">tawash.3li.info</div>
   </div>
 </body>
 </html>

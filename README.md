@@ -1,27 +1,22 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Tawash">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Tawash | طواش
 
-# Tawash | طواش
+<!-- film -->
+![Ten seconds of Tawash: an invented shop searches for names like its own and finds eight that are registered, with a score for each and the reasons behind the first](docs/about/flow-en.gif)
+
+Type your domain and see which names like it are already registered.
+
+**[Open it](https://tawash.3li.info/)** | [How it works](https://tawash.3li.info/about/en/) | [بالعربية](README.ar.md)
+<!-- /film -->
 
 Tawash is a threat intelligence tool that searches for the lookalike domains made to pass for Kuwait's real ones. Give it a domain and it asks DNS about the names registered to look like it: typos, swapped letters, foreign characters and other Latin spellings of an Arabic name. It also watches the daily list of newly registered domains and the certificate transparency logs for names that borrow an official Kuwaiti brand.
 
-[اقرأ بالعربية](README.ar.md)
-
-Use it in the browser at https://tawash.3li.info/ or from the command line:
+The search runs on the page above and from the command line:
 
 ```sh
 npx github:SiteQ8/Tawash scan example.com
 ```
 
 It needs Node.js 20 or newer and has no packages to install.
-
-![The finder, with one lookalike explained](docs/about/shot-en.webp)
 
 ## Why the name
 
@@ -259,41 +254,33 @@ The repository runs no scheduled or automatic jobs, so it costs nothing to host:
 Tawash is for demonstration and testing: it shows how lookalike domains can be found. Its results come from public DNS and registry data at the moment of the search, may be incomplete or out of date, and are not a judgement about any domain or its owner. It is provided as is, without any warranty, and its author accepts no liability for its use or for any decision based on it, as the [MIT licence](LICENSE) states.
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Tawash is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+Chapter 19 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), follows an organisation that watches for names like its own, from the first search to the takedown. Tawash does the search, and a new way to imitate a name is tried here before the book mentions it.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). A new way of imitating a domain is added to Tawash and tested there before the book gives it as an example. It adds:
-
-- An exercise in searching certificate transparency logs for names that resemble your organisation’s (chapter 7, Cryptography and Trust Infrastructure)
-- Twenty-four ways a domain is imitated, each with an example (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- A worked example of sorting findings by a score with its reasons, then exporting them to MISP and STIX for review (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://tawash.3li.info/about/en/) shows where each of these lands in the book.
+Tawash is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+![عشر ثوان من طواش، متجر مختلق يبحث عما يشبه نطاقه فيجد ثمانية أسماء مسجلة مرتبة بدرجاتها، ثم أسباب أعلاها](docs/about/flow.gif)
 
-طواش أداة لرصد التهديدات تبحث عن النطاقات المسجلة التي تقلد نطاقا تحدده، لمن يحمي اسم جهته وعملاءها في الكويت.
+اكتب نطاقك واعرف أي الأسماء المشابهة له مسجل الآن.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+**[افتحها](https://tawash.3li.info/)** | [شرحها](https://tawash.3li.info/about/)
+<!-- /film-ar -->
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-لا يذكر الكتاب أسلوبا جديدا في تقليد النطاقات قبل أن يضاف إلى طواش ويختبر فيه.
+في فصل التشفير من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/) تمرين تبحث فيه عن اسم جهتك في سجلات شفافية الشهادات، وطواش يكمله بالأسماء التي تشبه اسمك ولا تخطر لك، وكل حيلة جديدة في التقليد أجربها هنا قبل أن أذكرها في الكتاب.
 
-- أربعة وعشرون أسلوبا في تقليد النطاقات، ولكل أسلوب منها مثال (الفصل 2، التهديدات والمهاجمون)
-- تمرين على البحث في سجلات شفافية الشهادات عن اسم يشبه اسم جهتك (الفصل 5، التشفير)
-- مثال على فرز النتائج بدرجات معللة، ثم تصديرها إلى MISP وSTIX للمراجعة (الفصل 14، مراقبة الأمن والعمليات الأمنية)
-
-في [صفحة عن الأداة](https://tawash.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+طواش من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

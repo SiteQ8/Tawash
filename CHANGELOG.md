@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- An About page that says what Tawash adds to the book Cybersecurity in the Gulf, a short note on the first visit and a tour of the page.
+- A page that explains Tawash on one search for an invented shop, name by name, with a ten second film of it. The same film opens both READMEs.
+- The front page begins with the search box, with one line of text above it, and its fonts come from the site itself instead of Google.
+- A short note on the first visit and a tour of the page.
 - The Arabic is rewritten in plainer words, without diacritics and with Western digits, and it is now in the page itself, so it can be read before the script starts.
 - Statuses are named in words and colour, without dots, and commands wrap on phones.
 - The loupe lifts only the letter that changed when it is the second one of a name: `s0uq` against `souq` lifts the 0. It used to lift the s with it.

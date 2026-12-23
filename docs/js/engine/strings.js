@@ -224,12 +224,8 @@ export const STRINGS = {
     title: { en: "Tawash, lookalike domain finder for Kuwait", ar: "طواش، كاشف النطاقات الشبيهة في الكويت" },
     brand: { en: "Tawash", ar: "طواش" },
     tagline: {
-      en: "Finds the domains made to pass for Kuwait’s real ones",
-      ar: "يكشف النطاقات التي تقلد نطاقات الكويت"
-    },
-    lede: {
-      en: "Type a domain and Tawash searches for the names registered to look like it, from typos and swapped letters to foreign characters and other Latin spellings of an Arabic name. It asks DNS about each one.",
-      ar: "اكتب نطاقا، فيبحث طواش عن الأسماء المسجلة التي تشبهه، من أخطاء الكتابة والحروف المبدلة إلى الحروف الأجنبية والكتابات اللاتينية للأسماء العربية، ثم يسأل نظام أسماء النطاقات عن كل اسم منها."
+      en: "See which names like your domain are already registered",
+      ar: "اكتب نطاقك واعرف أي الأسماء المشابهة له مسجل الآن"
     },
     label: { en: "Domain", ar: "النطاق" },
     scan: { en: "Find lookalikes", ar: "ابحث عن الشبيه" },
