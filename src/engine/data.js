@@ -256,7 +256,7 @@ export const RISKY_TLDS = [
 
 /* Lure words the search pairs with a name. Kept short on purpose. */
 export const AFFIX_WORDS = [
-  "kw", "q8", "kuwait", "online", "pay", "knet", "login", "secure", "update",
+  "kw", "q8", "kuwait", "online", "pay", "card", "login", "secure", "update",
   "verify", "portal", "app", "services", "support", "gov", "my", "e"
 ];
 
@@ -278,7 +278,7 @@ export const DOT_WORDS = ["com", "net", "org", "gov", "edu", "co"];
 /* Words that show what a scam page is for. They raise a score and never create one. */
 export const LURE_WORDS = [
   "login", "signin", "verify", "verification", "validate", "update", "secure", "security",
-  "account", "accounts", "payment", "payments", "pay", "knet", "fine", "fines", "violation",
+  "account", "accounts", "payment", "payments", "pay", "card", "fine", "fines", "violation",
   "violations", "wallet", "otp", "refund", "customs", "delivery", "parcel", "shipment",
   "invoice", "recovery", "unlock", "reactivate", "suspended", "confirm", "identity", "kyc",
   "fee", "fees", "renew", "renewal", "tracking", "track", "claim", "clearance", "shipping",
