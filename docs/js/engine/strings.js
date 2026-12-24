@@ -327,9 +327,9 @@ export const STRINGS = {
       en: "An example on the domain reserved for examples, not a finding.",
       ar: "مثال على النطاق المحجوز للأمثلة، وليس نتيجة فحص."
     },
-    optionsState: { en: "Techniques: {n} of {total}", ar: "الأساليب: {n} من {total}" },
-    tldsUsual: { en: "usual endings", ar: "النهايات المعتادة" },
-    tldsEvery: { en: "every ending IANA lists", ar: "كل نهايات IANA" },
+    optionsState: { en: "Techniques: {n} of {total}", ar: "يجرب {n} من {total} أسلوبا للتقليد" },
+    tldsUsual: { en: "usual endings", ar: "ويبحث في النهايات المعتادة" },
+    tldsEvery: { en: "every ending IANA lists", ar: "ويبحث في كل نهايات IANA" },
     filtersLabel: { en: "Filter the results", ar: "تصفية النتائج" },
     byTechnique: { en: "Results by technique", ar: "النتائج بحسب الأسلوب" },
     otherTechniques: { en: "Other techniques", ar: "أساليب أخرى" },
